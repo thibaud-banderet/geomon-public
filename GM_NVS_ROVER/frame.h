@@ -1,0 +1,90 @@
+/***********************************************************************************
+Author      :     Folladore Laurent
+Date        :     25.09.2014
+Modified by :     Banderet Thibaud
+Date        :     2024
+Filename    :     frame.h
+
+uC          :     MSP430 family f2xx
+C compiler  :     IAR Embedded Workbench
+
+Object      :     Frame
+
+Project     :     GEOMON
+
+Copyright   :     MIS-DC
+************************************************************************************/
+
+#ifndef __FRAME_H__
+#define __FRAME_H__
+
+#include "ism_commands.h"
+
+#include <stdint.h>
+
+
+#define DATA_SIZE_MAX (123-10)       // = RM1 GET_FRAME_MAX_SIZE (return by 0x01 0xCB)
+
+// Indexes valid for all frame_type_t
+#define FRAME_TYPE_INDEX        0
+#define FRAME_GPS_ID_INDEX      1
+
+// Indexes valid for FT_RM1
+#define RM1_DATA_INDEX          2
+
+// Indexes valid for FT_NVS
+#define NVS_SESSION_MSB_INDEX   2
+#define NVS_SESSION_LSB_INDEX   3
+#define NVS_FRAME_NUM_MSB_INDEX 4
+#define NVS_FRAME_NUM_LSB_INDEX 5
+#define NVS_FRAGMENT_INDEX      6
+#define NVS_DATA_INDEX          7
+
+
+typedef enum {
+  FS_FREE,
+  FS_FILLING,
+  FS_FILLED,
+} frame_state_t;
+
+
+typedef enum {
+  FT_ISM = RESERVED_REQ,          // Command Received from ISM
+  FT_NVS = IND_NVS_PART_FRAME,    // Part or total NVS frame
+  FT_INFO = GET_INFORMATION,      // Accelerometer, Voltage // SENT 1 time per session
+} frame_type_t;
+
+
+typedef union {
+  uint8_t byte;
+  struct {
+    uint8_t sendToIsm:1;
+    uint8_t interpret:1;
+    uint8_t decode:1;
+    uint8_t store:1;    
+    uint8_t reserved3:1;
+    uint8_t reserved2:1;
+    uint8_t reserved1:1;
+    uint8_t reserved0:1;
+  } flag;
+} action_t;
+
+
+typedef struct {
+  frame_state_t state;
+  action_t action;
+  uint8_t size;
+  uint8_t data[DATA_SIZE_MAX];
+} frame_t;
+
+
+extern frame_t frame;
+
+
+/**
+ * Initializes a frame
+ */
+void frame_init(uint8_t gpsId);
+
+
+#endif // __FRAME_H__

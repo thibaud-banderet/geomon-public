@@ -1,0 +1,16 @@
+# Credit goes to https://blog.tanatos.org/posts/huawei_e3372h-325_brovi_with_linux/
+ACTION!="add", GOTO="modeswitch_rules_end"
+SUBSYSTEM!="usb", GOTO="modeswitch_rules_end"
+
+# All known install partitions are on interface 0
+ATTRS{bInterfaceNumber}!="00", GOTO="modeswitch_rules_end"
+
+
+GOTO="modeswitch_rules_begin"
+
+
+LABEL="modeswitch_rules_begin"
+# Huawei E3372-325
+ATTRS{idVendor}=="3566", ATTRS{idProduct}=="2001", RUN+="/usr/local/bin/brovi_switch"
+
+LABEL="modeswitch_rules_end"

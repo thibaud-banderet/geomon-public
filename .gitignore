@@ -1,0 +1,96 @@
+build/
+
+### Eclipse ###
+
+.metadata
+Debug/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.settings/
+.loadpath
+.recommenders
+*~
+
+# IAR related files
+**/path.txt
+*.dbgdt
+*.dni
+*.wsdt
+*.bat
+*.dep
+*.sfr
+
+# External tool builders
+.externalToolBuilders/
+
+# Remote temp
+RemoteSystemsTempFiles/
+
+# Locally stored "Eclipse launch configurations"
+*.launch
+
+# PyDev specific (Python IDE for Eclipse)
+*.pydevproject
+
+# JDT-specific (Eclipse Java Development Tools)
+.classpath
+
+# Java annotation processor (APT)
+.factorypath
+
+# PDT-specific (PHP Development Tools)
+.buildpath
+
+# sbteclipse plugin
+.target
+
+# Tern plugin
+.tern-project
+
+# TeXlipse plugin
+.texlipse
+
+# STS (Spring Tool Suite)
+.springBeans
+
+# Code Recommenders
+.recommenders/
+**/.vscode
+**/.vs
+GM_ROVER/path.txt
+
+# BBB_IMAGE_BUILD
+BBB_IMAGE_BUILD/latest_version
+BBB_IMAGE_BUILD/ignore/
+BBB_IMAGE_BUILD/deploy/
+BBB_IMAGE_BUILD/git/
+BBB_IMAGE_BUILD/*.host
+BBB_IMAGE_BUILD/release
+BBB_IMAGE_BUILD/.project
+BBB_IMAGE_BUILD/.DS_Store
+
+# FLOW_DIAGRAMS
+**/*.bkp
+**/*.dtmp
+
+# PYTHON_POST_PROCESSING
+/PYTHON_POST_PROCESSING/data/stations/GM_BASE_0002/Computed solutions
+**/.ipynb_checkpoints
+**/__pycache__
+**/*.pos2
+**/*.pos3
+**/*.pos4
+**/*.obs
+**/*.n
+
+# RTKLIB (build artifacts)
+RTKLIB/app/convbin/msc/convbin.pdb
+RTKLIB/app/convbin/msc/convbin.vcxproj.user
+/RTKLIB/app/convbin/msc/Release
+RTKLIB/app/rnx2rtkp/msc/rnx2rtkp.pdb
+RTKLIB/app/rnx2rtkp/msc/rnx2rtkp.vcxproj.user
+/RTKLIB/app/rnx2rtkp/msc/Release

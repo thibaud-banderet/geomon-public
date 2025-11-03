@@ -1,0 +1,9 @@
+[Unit]
+Description=Starts the Geomon run.sh script which in turns executes the gm_base_station_bbb binary
+
+[Service]
+Type=forking
+ExecStart=/bin/bash /home/debian/run.sh
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,115 @@
+#!/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+AGEFILE=/var/run/brovi.age
+PIDFILE=/var/run/brovi.pid
+FLOCKFILE=/var/run/brovi.lock
+
+cleanup_pidfile () {
+(
+    flock -x 200
+    echo Flockfile should still contain my PID
+    cat $PIDFILE
+    > $PIDFILE
+    echo Now it should be empty
+    cat $PIDFILE
+) 200>"$FLOCKFILE"
+}
+
+# 2023-01-28 Pavel Piatruk, piatruk.by https://blog.tanatos.org/posts/huawei_e3372h-325_brovi_with_linux/
+# Modified by Thibaud Banderet for Geomon
+# The dongle supposedly stays on the correct class (e0) for a few seconds after turning on
+# After a few seconds pass, it changes to 8 and cannot be changed
+# What we do here is if it is already 8, we turn off and back on the dongle to get back to class e0
+# Once it is in class e0 we call usb_modeswitch which makes it stay on e0
+# Lock avoids script from running again before the dongle gets connected to the internet (udev tends to call it multiple times randomly)
+# Flock and FLOCKFILE avoid the script from running concurrently (flock alone would not work as usb_modeswitch gives up the lock)
+{
+# Take the lock, if no one is running, leave a mark with our PID in FLOCKFILE
+# If we already see something in FLOCKFILE then someone is running and we abort
+(
+sync
+flock -n 200
+if [[ $? -eq 1 ]]
+then 
+    echo Lock was taken, aborting
+    exit 1
+else
+    echo Lock acquired, checking if a script is already running
+    cat $PIDFILE
+    if [[ -s $PIDFILE ]]
+    then
+        echo Script is already running, aborting
+        exit 1
+    else
+        echo Script is not running yet, continuing
+        echo $$ > $PIDFILE
+    fi
+fi
+echo Now PID file should contain PID
+cat $PIDFILE
+sync
+) 200>"$FLOCKFILE"
+
+# Exiting from within a subshell "()" only exits the subshell, catch the exited processes and make them fully exit
+if [[ $? -eq 1 ]]
+then 
+    exit 1
+fi
+
+if [[ -e $AGEFILE ]]
+then    
+    AGE=$(( $(date +%s ) - $(stat  $AGEFILE -c %Y) )) 
+    echo AGE=$AGE
+fi
+
+if [[ -n $AGE ]] && [[ $AGE -lt  45 ]]
+then    
+    echo Script was run recently, aborting
+    cleanup_pidfile
+    exit 1
+fi
+
+wget -q --spider http://google.com
+if [[ $? -eq 0 ]]
+then
+    echo Already online, aborting
+    cleanup_pidfile
+    exit 1
+fi
+
+echo Offline, resetting
+IC=$( grep -h .  /sys/devices/platform/ocp/*/*.usb/musb-hdrc.1/usb1/1-1/1-1:1.0/bInterfaceClass )
+if [[ $IC != e0 ]]
+then
+    echo Found class 08, resetting device before switching
+    devmem2 0x47401c60 b 0x00
+    # Sleep to make sure the dongle is doing a full reset
+    sleep 2
+    devmem2 0x47401c60 b 0x01
+    # Sleep to make sure the dongle is connected again
+    # This is short enough to call modeswitch while the dongle is still in class e0
+    sleep 5
+fi
+
+CMDS=(
+    "usb_modeswitch -v 3566 -p 2001  -W -R  -w 400 "
+    "usb_modeswitch -v 3566 -p 2001  -W -R "
+)
+
+i=0
+
+for CMD in "${CMDS[@]}"
+do
+    i=$(($i+1))
+    echo "============STEP $i: Run $CMD============"
+    $CMD
+done
+# Set the age of LOCKFILE to avoid rerunning too soon
+# Flock on FLOCKFILE again, this time to remove our PID, showing that no one is running the script anymore
+# Note that flock does not have -n this time as we want to remove our PID no matter what, else the script can never be run again
+set > $AGEFILE
+cleanup_pidfile
+} | logger -t BROVI
+# journalctl | grep BROVI to see logs
+
+exit 0

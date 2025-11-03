@@ -1,0 +1,103 @@
+/***********************************************************************************
+Author      :     Michel Demierre and Fabrice Steffen
+Date        :     07.08.2014
+Filename    :     accelerometer_sca3100_pin_definition.h
+
+uC          :     MSP430 family f2xx
+C compiler  :     IAR Embedded Workbench
+
+Object      :     3D Accelerometer SCA3100
+
+Project     :     GEOMON
+
+Copyright   :     HEIG-VD MIS-DC
+************************************************************************************/
+
+#ifndef __ACCELEROMETER_SCA3100_PIN_DEFINITION_H__
+#define __ACCELEROMETER_SCA3100_PIN_DEFINITION_H__
+
+// NAME              PORT  MSP_DIR  FUNC
+//--------------------------------------
+// SCA3100_nCS       P3.0  out
+// SCA3100_MOSI      P3.1  out      SPI
+// SCA3100_MISO      P3.2  in       SPI
+// SCA3100_SCLK      P3.3  out      SPI
+
+#define SCA3100_nCS_BIT 0    
+#define SCA3100_nCS_DIR P3DIR
+#define SCA3100_nCS_OUT P3OUT
+#define SCA3100_nCS_IN  P3IN 
+#define SCA3100_nCS_SEL P3SEL
+#define SCA3100_nCS_REN P3REN
+#define SET_SCA3100_nCS_DIR() {SCA3100_nCS_DIR |= (1 << SCA3100_nCS_BIT);} 
+#define CLR_SCA3100_nCS_DIR() {SCA3100_nCS_DIR &= ~(1 << SCA3100_nCS_BIT);}
+#define SET_SCA3100_nCS_OUT() {SCA3100_nCS_OUT |= (1 << SCA3100_nCS_BIT);} 
+#define CLR_SCA3100_nCS_OUT() {SCA3100_nCS_OUT &= ~(1 << SCA3100_nCS_BIT);}
+#define GET_SCA3100_nCS_IN()  (SCA3100_nCS_IN & (1 << SCA3100_nCS_BIT))    
+#define SET_SCA3100_nCS_SEL() {SCA3100_nCS_SEL |= (1 << SCA3100_nCS_BIT);} 
+#define CLR_SCA3100_nCS_SEL() {SCA3100_nCS_SEL &= ~(1 << SCA3100_nCS_BIT);}
+#define SET_SCA3100_nCS_REN() {SCA3100_nCS_REN |= (1 << SCA3100_nCS_BIT);} 
+#define CLR_SCA3100_nCS_REN() {SCA3100_nCS_REN &= ~(1 << SCA3100_nCS_BIT);}
+
+#define SCA3100_MOSI_BIT 1    
+#define SCA3100_MOSI_DIR P3DIR
+#define SCA3100_MOSI_OUT P3OUT
+#define SCA3100_MOSI_IN  P3IN 
+#define SCA3100_MOSI_SEL P3SEL
+#define SCA3100_MOSI_REN P3REN
+#define SET_SCA3100_MOSI_DIR() {SCA3100_MOSI_DIR |= (1 << SCA3100_MOSI_BIT);} 
+#define CLR_SCA3100_MOSI_DIR() {SCA3100_MOSI_DIR &= ~(1 << SCA3100_MOSI_BIT);}
+#define SET_SCA3100_MOSI_OUT() {SCA3100_MOSI_OUT |= (1 << SCA3100_MOSI_BIT);} 
+#define CLR_SCA3100_MOSI_OUT() {SCA3100_MOSI_OUT &= ~(1 << SCA3100_MOSI_BIT);}
+#define GET_SCA3100_MOSI_IN()  (SCA3100_MOSI_IN & (1 << SCA3100_MOSI_BIT))    
+#define SET_SCA3100_MOSI_SEL() {SCA3100_MOSI_SEL |= (1 << SCA3100_MOSI_BIT);} 
+#define CLR_SCA3100_MOSI_SEL() {SCA3100_MOSI_SEL &= ~(1 << SCA3100_MOSI_BIT);}
+#define SET_SCA3100_MOSI_REN() {SCA3100_MOSI_REN |= (1 << SCA3100_MOSI_BIT);} 
+#define CLR_SCA3100_MOSI_REN() {SCA3100_MOSI_REN &= ~(1 << SCA3100_MOSI_BIT);}
+
+#define SCA3100_MISO_BIT 2
+#define SCA3100_MISO_DIR P3DIR
+#define SCA3100_MISO_OUT P3OUT
+#define SCA3100_MISO_IN  P3IN 
+#define SCA3100_MISO_SEL P3SEL
+#define SCA3100_MISO_REN P3REN
+#define SET_SCA3100_MISO_DIR() {SCA3100_MISO_DIR |= (1 << SCA3100_MISO_BIT);} 
+#define CLR_SCA3100_MISO_DIR() {SCA3100_MISO_DIR &= ~(1 << SCA3100_MISO_BIT);}
+#define SET_SCA3100_MISO_OUT() {SCA3100_MISO_OUT |= (1 << SCA3100_MISO_BIT);} 
+#define CLR_SCA3100_MISO_OUT() {SCA3100_MISO_OUT &= ~(1 << SCA3100_MISO_BIT);}
+#define GET_SCA3100_MISO_IN()  (SCA3100_MISO_IN & (1 << SCA3100_MISO_BIT))    
+#define SET_SCA3100_MISO_SEL() {SCA3100_MISO_SEL |= (1 << SCA3100_MISO_BIT);} 
+#define CLR_SCA3100_MISO_SEL() {SCA3100_MISO_SEL &= ~(1 << SCA3100_MISO_BIT);}
+#define SET_SCA3100_MISO_REN() {SCA3100_MISO_REN |= (1 << SCA3100_MISO_BIT);} 
+#define CLR_SCA3100_MISO_REN() {SCA3100_MISO_REN &= ~(1 << SCA3100_MISO_BIT);}
+
+#define SCA3100_SCLK_BIT 3    
+#define SCA3100_SCLK_DIR P3DIR
+#define SCA3100_SCLK_OUT P3OUT
+#define SCA3100_SCLK_IN  P3IN 
+#define SCA3100_SCLK_SEL P3SEL
+#define SCA3100_SCLK_REN P3REN
+#define SET_SCA3100_SCLK_DIR() {SCA3100_SCLK_DIR |= (1 << SCA3100_SCLK_BIT);} 
+#define CLR_SCA3100_SCLK_DIR() {SCA3100_SCLK_DIR &= ~(1 << SCA3100_SCLK_BIT);}
+#define SET_SCA3100_SCLK_OUT() {SCA3100_SCLK_OUT |= (1 << SCA3100_SCLK_BIT);} 
+#define CLR_SCA3100_SCLK_OUT() {SCA3100_SCLK_OUT &= ~(1 << SCA3100_SCLK_BIT);}
+#define GET_SCA3100_SCLK_IN()  (SCA3100_SCLK_IN & (1 << SCA3100_SCLK_BIT))    
+#define SET_SCA3100_SCLK_SEL() {SCA3100_SCLK_SEL |= (1 << SCA3100_SCLK_BIT);} 
+#define CLR_SCA3100_SCLK_SEL() {SCA3100_SCLK_SEL &= ~(1 << SCA3100_SCLK_BIT);}
+#define SET_SCA3100_SCLK_REN() {SCA3100_SCLK_REN |= (1 << SCA3100_SCLK_BIT);} 
+#define CLR_SCA3100_SCLK_REN() {SCA3100_SCLK_REN &= ~(1 << SCA3100_SCLK_BIT);}
+
+// USART (SPI UCB1)
+#define CTL0               UCB0CTL0
+#define CTL1               UCB0CTL1
+#define BR0                UCB0BR0
+#define BR1                UCB0BR1
+#define RXBUF              UCB0RXBUF
+#define TXBUF              UCB0TXBUF
+#define RXIFG_TEST         (IFG2&UCB0RXIFG)
+#define TXIFG_TEST         (IFG2&UCB0TXIFG)
+
+#define SPI_CLOCK_SEL   UCSSEL_2  //Clock source 2 SMCLK
+
+
+#endif // __ACCELEROMETER_SCA3100_PIN_DEFINITION_H__
